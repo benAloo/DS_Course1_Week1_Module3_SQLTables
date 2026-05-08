@@ -57,7 +57,7 @@ payment = """
 SELECT c.contactFirstName, c.contactLastName, p.amount, p.paymentDate
 FROM customers c
 JOIN payments p ON c.customerNumber = p.customerNumber
-ORDER BY p.paymentDate ASC
+ORDER BY (SELECT COUNT(*) FROM payments p2 WHERE p2.customerNumber = c.customerNumber) DESC, p.paymentDate
 """
 df_payment = pd.read_sql(payment, conn)
 
