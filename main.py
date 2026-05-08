@@ -13,7 +13,7 @@ pd.read_sql("""SELECT * FROM sqlite_master""", conn)
 # CodeGrade step1
 # Replace None with your code
 boston = """
-SELECT firstName, lastName, jobTitle
+SELECT firstName, lastName
 FROM employees e
 JOIN offices o ON e.officeCode = o.officeCode
 WHERE o.city = 'Boston'
@@ -57,7 +57,7 @@ payment = """
 SELECT c.contactFirstName, c.contactLastName, p.amount, p.paymentDate
 FROM customers c
 JOIN payments p ON c.customerNumber = p.customerNumber
-ORDER BY p.amount DESC
+ORDER BY p.paymentDate DESC
 """
 df_payment = pd.read_sql(payment, conn)
 
